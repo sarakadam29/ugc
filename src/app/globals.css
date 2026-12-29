@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --coral: #f47c7c;
+  --coral-soft: #ffe8e8;
+  --sky: #7aa9f4;
+  --sky-soft: #dfecff;
+  --cream: #fff8f2;
+  --white: #ffffff;
+  --ink: #2f2b2e;
+  --muted-ink: #5c5256;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background-color: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #7aa9f4;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff8f2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f47c7c;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e25e61;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Crisp retro-modern display helper */
+.font-display {
+  font-family: var(--font-serif), system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(47, 43, 46, 0.14);
+}
+
+/* Realistic charcoal iPhone rim */
+.iphone-frame {
+  background: linear-gradient(
+    145deg,
+    #3d383b 0%,
+    #252124 22%,
+    #383336 48%,
+    #1f1b1e 72%,
+    #453f43 100%
+  );
+  box-shadow:
+    0 32px 68px -20px rgba(47, 43, 46, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.55);
+}
+
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.reel-snap-feed {
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.reel-snap-item {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
